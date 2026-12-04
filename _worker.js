@@ -1,57 +1,118 @@
-export default {
-  async fetch(request, env) {
-    const password = "garvin";
-    const header = request.headers.get("authorization") || "";
+const PASSWORD = "garvin";
+const COOKIE = "pk_auth=1";
 
-    if (header.startsWith("Basic ")) {
-      try {
-        const decoded = atob(header.slice(6));
-        if (decoded.slice(decoded.indexOf(":") + 1) === password) {
-          return env.ASSETS.fetch(request);
-        }
-      } catch (e) {}
-    }
-
-    return new Response(
-      `<!DOCTYPE html>
+function gateHTML(error) {
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PokemonCity — Coming Soon</title>
+  <title>PokemonCity</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: #0a0a0a;
-      color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      text-align: center;
-      padding: 2rem;
+      padding: 1rem;
     }
-    h1 { font-size: 3rem; font-weight: 800; letter-spacing: -2px; margin-bottom: 1rem; }
-    p { font-size: 1.2rem; color: #aaa; max-width: 400px; }
-    .ball { font-size: 4rem; margin-bottom: 1.5rem; }
+    .modal {
+      background: #fff;
+      color: #111;
+      border-radius: 16px;
+      padding: 48px 40px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .sub { font-size: 1rem; color: #555; margin-bottom: 32px; }
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 999px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      text-align: center;
+      letter-spacing: 2px;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+    }
+    input[type="password"]:focus { border-color: #111; }
+    input[type="password"]::placeholder { letter-spacing: 0; color: #aaa; }
+    .error { color: #e8452c; font-size: 13px; margin-bottom: 10px; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover { background: #333; }
+    button:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
-  <div class="ball">⚪</div>
-  <h1>Coming Soon...</h1>
-  <p>Something exciting is on its way. Check back soon!</p>
+  <div class="modal">
+    <h1>Welcome.</h1>
+    <p class="sub">Enter the password to continue.</p>
+    <form method="POST" action="/auth">
+      <input type="password" name="password" placeholder="Password" autofocus autocomplete="current-password" />
+      ${error ? '<p class="error">Incorrect password. Try again.</p>' : ""}
+      <button type="submit">Enter</button>
+    </form>
+  </div>
 </body>
-</html>`,
-      {
-        status: 401,
-        headers: {
-          "WWW-Authenticate": 'Basic realm="PokemonCity", charset="UTF-8"',
-          "Content-Type": "text/html;charset=UTF-8",
-          "Cache-Control": "no-store",
-        },
+</html>`;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const cookie = request.headers.get("cookie") || "";
+    const authed = cookie.includes(COOKIE);
+
+    // Handle password form submission
+    if (request.method === "POST" && url.pathname === "/auth") {
+      const body = await request.formData();
+      const pw = (body.get("password") || "").trim();
+      if (pw === PASSWORD) {
+        return new Response(null, {
+          status: 302,
+          headers: {
+            "Location": "/",
+            "Set-Cookie": "pk_auth=1; Path=/; Max-Age=604800; HttpOnly; SameSite=Lax",
+            "Cache-Control": "no-store",
+          },
+        });
       }
-    );
+      return new Response(gateHTML(true), {
+        status: 401,
+        headers: { "Content-Type": "text/html;charset=UTF-8", "Cache-Control": "no-store" },
+      });
+    }
+
+    // Authenticated — serve the site
+    if (authed) {
+      return env.ASSETS.fetch(request);
+    }
+
+    // Not authenticated — show gate
+    return new Response(gateHTML(false), {
+      status: 200,
+      headers: { "Content-Type": "text/html;charset=UTF-8", "Cache-Control": "no-store" },
+    });
   },
 };
