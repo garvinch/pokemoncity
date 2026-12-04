@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+
+# Password gate — remove this block (and netlify/edge-functions/) to go public
+[[edge_functions]]
+  function = "password-gate"
+  path = "/*"
