@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -29,41 +29,99 @@
   </div>
 </header>
 <main>
-<section class="hero"><div class="wrap">
-  <h1>Your city for <em>merch</em> &amp; collectibles.</h1>
-  <p>Plush, figures, apparel and display gear — hand-picked, compared and linked to trusted retailers. Buying guides so you get the real thing at a fair price.</p>
-  <div class="hero-ctas"><a class="btn btn-primary" href="/shop.html">Browse top picks</a><a class="btn btn-ghost" href="/guides/">Read the guides</a></div>
-</div></section>
+
+<section class="hero">
+  <div class="hero-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span>✦</span> New drops every week</div>
+      <h1>Your city for <em>merch</em> &amp; collectibles.</h1>
+      <p>Plush, figures, apparel and display gear — hand-picked, compared and linked to trusted retailers. Buying guides so you get the real thing at a fair price.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="/shop.html">Browse top picks</a>
+        <a class="btn btn-outline" href="/guides/">Read the guides</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Plush</span><span class="ticker-dot">✦</span>
+    <span>Figures</span><span class="ticker-dot">✦</span>
+    <span>Apparel</span><span class="ticker-dot">✦</span>
+    <span>Home &amp; Decor</span><span class="ticker-dot">✦</span>
+    <span>Accessories</span><span class="ticker-dot">✦</span>
+    <span>New Drops</span><span class="ticker-dot">✦</span>
+    <span>Top Picks</span><span class="ticker-dot">✦</span>
+    <span>Gift Guides</span><span class="ticker-dot">✦</span>
+    <span>Plush</span><span class="ticker-dot">✦</span>
+    <span>Figures</span><span class="ticker-dot">✦</span>
+    <span>Apparel</span><span class="ticker-dot">✦</span>
+    <span>Home &amp; Decor</span><span class="ticker-dot">✦</span>
+    <span>Accessories</span><span class="ticker-dot">✦</span>
+    <span>New Drops</span><span class="ticker-dot">✦</span>
+    <span>Top Picks</span><span class="ticker-dot">✦</span>
+    <span>Gift Guides</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
 
 <section class="section"><div class="wrap">
   <div class="section-head"><div><h2>Shop by category</h2></div></div>
   <div class="cats" id="cats"></div>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <div class="section-head"><div><h2>Top picks right now</h2><p>Our favorites across every category.</p></div><a class="btn btn-ghost" href="/shop.html">See all</a></div>
+<section class="section section-dark"><div class="wrap">
+  <div class="section-head"><div><h2>Top picks right now</h2><p>Our favorites across every category.</p></div><a class="btn btn-outline-light" href="/shop.html">See all</a></div>
   <div class="grid grid-5" id="grid" data-limit="5"></div>
 </div></section>
 
 <section class="section"><div class="wrap">
   <div class="section-head"><div><h2>Guides</h2><p>Buy smarter, collect better.</p></div><a class="btn btn-ghost" href="/guides/">All guides</a></div>
-<div class="guides">
-  <a class="guide-card" href="/guides/best-plush.html"><span class="tag">Buying guide</span><h3>The best plush for every budget</h3><p>From $10 minis to jumbo statement pieces — what's worth buying and what to skip.</p></a>
-  <a class="guide-card" href="/guides/spot-fake-merch.html"><span class="tag">How-to</span><h3>How to spot counterfeit merch</h3><p>Tags, stitching, packaging and seller red flags before you check out.</p></a>
-  <a class="guide-card" href="/guides/collector-gift-guide.html"><span class="tag">Gift guide</span><h3>Gifts for collectors of every age</h3><p>Picks for kids, teens and adult collectors, sorted by price.</p></a>
-</div>
+  <div class="guides">
+    <a class="guide-card" href="/guides/best-plush.html">
+      <span class="guide-num">01</span>
+      <span class="tag">Buying guide</span>
+      <h3>The best plush for every budget</h3>
+      <p>From $10 minis to jumbo statement pieces — what's worth buying and what to skip.</p>
+      <span class="guide-arrow">→</span>
+    </a>
+    <a class="guide-card" href="/guides/spot-fake-merch.html">
+      <span class="guide-num">02</span>
+      <span class="tag">How-to</span>
+      <h3>How to spot counterfeit merch</h3>
+      <p>Tags, stitching, packaging and seller red flags before you check out.</p>
+      <span class="guide-arrow">→</span>
+    </a>
+    <a class="guide-card" href="/guides/collector-gift-guide.html">
+      <span class="guide-num">03</span>
+      <span class="tag">Gift guide</span>
+      <h3>Gifts for collectors of every age</h3>
+      <p>Picks for kids, teens and adult collectors, sorted by price.</p>
+      <span class="guide-arrow">→</span>
+    </a>
+  </div>
 </div></section>
+
 <section class="section"><div class="wrap">
   <div class="newsletter">
-    <div><h2>Get drop alerts</h2><p>New releases, restocks and the week's best merch deals. One email a week, max.</p></div>
-    <form name="newsletter" method="POST" data-netlify="true" action="/thanks.html">
+    <div class="newsletter-copy">
+      <h2>Get drop alerts</h2>
+      <p>New releases, restocks and the week's best merch deals. One email a week, max.</p>
+    </div>
+    <form class="newsletter-form" name="newsletter" method="POST" data-netlify="true" action="/thanks.html">
       <input type="hidden" name="form-name" value="newsletter">
       <label class="sr" for="email" hidden>Email</label>
       <input id="email" type="email" name="email" placeholder="you@email.com" required>
-      <button class="btn" type="submit">Subscribe</button>
+      <button class="btn btn-gold" type="submit">Subscribe</button>
     </form>
   </div>
 </div></section>
+
 </main>
 <footer class="site-footer">
   <div class="wrap">
