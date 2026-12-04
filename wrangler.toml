@@ -1,0 +1,6 @@
+name = "pokemoncity"
+compatibility_date = "2024-12-01"
+main = "_worker.js"
+
+[assets]
+directory = "."
