@@ -63,6 +63,20 @@ function gateHTML(error) {
     button:hover { background: #333; }
     button:active { transform: scale(0.98); }
   </style>
+  <script>
+    // Tiny inline SFX for the gate page
+    window.addEventListener('click', function(e) {
+      try {
+        var c = new (window.AudioContext || window.webkitAudioContext)();
+        var o = c.createOscillator(), g = c.createGain();
+        o.connect(g); g.connect(c.destination);
+        o.type = 'square'; o.frequency.value = 800;
+        g.gain.setValueAtTime(0.1, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.08);
+        o.start(); o.stop(c.currentTime + 0.09);
+      } catch(e) {}
+    });
+  </script>
 </head>
 <body>
   <div class="modal">
